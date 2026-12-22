@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { chunk, sum, titleCase } from '../src/index.js';
+import { chunk, clamp, sum, titleCase } from '../src/index.js';
 
 test('titleCase capitalizes each word', () => {
   assert.equal(titleCase('hello phalanx world'), 'Hello Phalanx World');
@@ -18,4 +18,23 @@ test('chunk rejects non-positive sizes', () => {
 test('sum adds numbers', () => {
   assert.equal(sum([1, 2, 3]), 6);
   assert.equal(sum([]), 0);
+});
+
+test('clamp preserves values within the inclusive range', () => {
+  assert.equal(clamp(2, 1, 3), 2);
+  assert.equal(clamp(1, 1, 3), 1);
+  assert.equal(clamp(3, 1, 3), 3);
+  assert.equal(clamp(1, 1, 1), 1);
+});
+
+test('clamp raises values below the minimum', () => {
+  assert.equal(clamp(0, 1, 3), 1);
+});
+
+test('clamp lowers values above the maximum', () => {
+  assert.equal(clamp(4, 1, 3), 3);
+});
+
+test('clamp rejects an inverted range', () => {
+  assert.throws(() => clamp(2, 3, 1), RangeError);
 });
