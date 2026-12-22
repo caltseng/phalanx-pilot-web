@@ -7,6 +7,20 @@ This repository is a **Phalanx acceptance target**. It exists so
 [Phalanx](https://github.com/caltseng/phalanx) end-to-end musters have a small,
 real repository with CI, a protected default branch, and open issues to work on.
 
+## Usage
+
+- `titleCase(text)` uppercases the first letter of each word in text separated by single spaces.
+- `chunk(items, size)` splits an array into groups of at most `size` items, where `size` is a positive integer.
+- `sum(values)` adds the numbers in an array.
+
+```js
+import { titleCase, chunk, sum } from 'phalanx-pilot-web';
+
+titleCase('hello world'); // 'Hello World'
+chunk([1, 2, 3, 4, 5], 2); // [[1, 2], [3, 4], [5]]
+sum([1, 2, 3]); // 6
+```
+
 ## Test
 
 ```sh
