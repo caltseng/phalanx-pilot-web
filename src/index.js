@@ -1,8 +1,8 @@
-/** Capitalize the first letter of each space-separated word. */
+/** Capitalize the first letter of each space-separated word without changing spacing. */
 export function titleCase(text) {
   return text
     .split(' ')
-    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
 
