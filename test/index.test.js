@@ -7,6 +7,15 @@ test('titleCase capitalizes each word', () => {
   assert.equal(titleCase('hello phalanx world'), 'Hello Phalanx World');
 });
 
+test('titleCase preserves consecutive and surrounding spaces', () => {
+  assert.equal(titleCase('hello  world'), 'Hello  World');
+  assert.equal(titleCase(' hello world '), ' Hello World ');
+});
+
+test('titleCase accepts empty input', () => {
+  assert.equal(titleCase(''), '');
+});
+
 test('chunk splits into fixed-size groups', () => {
   assert.deepEqual(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
 });
